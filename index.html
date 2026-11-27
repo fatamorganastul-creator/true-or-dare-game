@@ -1,0 +1,2260 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#7657E8">
+  <meta name="description" content="TRUTH OR DARE — Party Edition. Интерактивная игра «Правда или Действие» для компании.">
+  <title>TRUTH OR DARE — Party Edition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+/* ============================================
+   TRUTH OR DARE — Party Edition
+   Premium interactive party game styles
+   ============================================ */
+
+:root {
+  --purple: #7657E8;
+  --pink: #D94F91;
+  --coral: #FF8C69;
+  --yellow: #FFCB5C;
+  --lime: #B8E986;
+  --cream: #FFF9EF;
+  --white: #FFFFFF;
+  --dark: #29263D;
+  --dark-soft: #3A3652;
+  --gray: #8B879E;
+  --shadow: 0 8px 32px rgba(41, 38, 61, 0.18);
+  --shadow-lg: 0 16px 48px rgba(41, 38, 61, 0.25);
+  --radius: 20px;
+  --radius-sm: 12px;
+  --radius-full: 999px;
+  --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  --font-display: 'Fredoka', system-ui, sans-serif;
+  --font-body: 'Nunito Sans', system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--dark);
+  color: var(--cream);
+  min-height: 100dvh;
+  overflow-x: hidden;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+#app {
+  position: relative;
+  min-height: 100dvh;
+  max-width: 520px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+/* Background decorative shapes */
+.bg-shapes {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.shape {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.12;
+  filter: blur(40px);
+}
+
+.shape-1 {
+  width: 280px;
+  height: 280px;
+  background: var(--purple);
+  top: -80px;
+  right: -60px;
+  animation: float 12s ease-in-out infinite;
+}
+
+.shape-2 {
+  width: 200px;
+  height: 200px;
+  background: var(--pink);
+  bottom: 20%;
+  left: -80px;
+  animation: float 15s ease-in-out infinite reverse;
+}
+
+.shape-3 {
+  width: 160px;
+  height: 160px;
+  background: var(--coral);
+  top: 40%;
+  right: -40px;
+  animation: float 10s ease-in-out infinite 2s;
+}
+
+.shape-4 {
+  width: 120px;
+  height: 120px;
+  background: var(--yellow);
+  bottom: -40px;
+  right: 20%;
+  animation: float 14s ease-in-out infinite 1s;
+}
+
+.shape-5 {
+  width: 100px;
+  height: 100px;
+  background: var(--lime);
+  top: 60%;
+  left: 10%;
+  animation: float 11s ease-in-out infinite 3s;
+}
+
+@keyframes float {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(15px, -20px) scale(1.05); }
+  66% { transform: translate(-10px, 10px) scale(0.95); }
+}
+
+/* Screens */
+.screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem 1.25rem 2rem;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: opacity 0.35s ease, transform 0.35s ease, visibility 0.35s;
+  z-index: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.screen.active {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  z-index: 2;
+}
+
+/* Header */
+.screen-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+  flex-shrink: 0;
+}
+
+.btn-back {
+  width: 44px;
+  height: 44px;
+  border: none;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--cream);
+  font-size: 1.35rem;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--transition), transform var(--transition);
+}
+
+.btn-back:hover,
+.btn-back:focus-visible {
+  background: rgba(255, 255, 255, 0.15);
+  outline: none;
+}
+
+.btn-back:active {
+  transform: scale(0.92);
+}
+
+.screen-title {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--cream);
+}
+
+.header-spacer {
+  width: 44px;
+}
+
+.round-info {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--yellow);
+  background: rgba(255, 203, 92, 0.15);
+  padding: 0.35rem 0.9rem;
+  border-radius: var(--radius-full);
+}
+
+/* Buttons */
+.btn {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1rem;
+  border: none;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.9rem 1.75rem;
+  transition: transform var(--transition), box-shadow var(--transition), background var(--transition), opacity var(--transition);
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.btn:active {
+  transform: scale(0.96);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--purple) 0%, var(--pink) 100%);
+  color: var(--white);
+  box-shadow: 0 6px 24px rgba(118, 87, 232, 0.45);
+}
+
+.btn-primary:hover:not(:disabled),
+.btn-primary:focus-visible:not(:disabled) {
+  box-shadow: 0 8px 32px rgba(118, 87, 232, 0.55);
+  outline: none;
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--cream);
+  border: 1.5px solid rgba(255, 255, 255, 0.18);
+}
+
+.btn-secondary:hover:not(:disabled),
+.btn-secondary:focus-visible:not(:disabled) {
+  background: rgba(255, 255, 255, 0.18);
+  outline: none;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--gray);
+  font-size: 0.9rem;
+  padding: 0.6rem 1rem;
+}
+
+.btn-ghost:hover,
+.btn-ghost:focus-visible {
+  color: var(--cream);
+  outline: none;
+}
+
+.btn-large {
+  width: 100%;
+  padding: 1.1rem 2rem;
+  font-size: 1.15rem;
+  letter-spacing: 0.02em;
+}
+
+/* Inputs */
+.input {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 500;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-sm);
+  color: var(--cream);
+  padding: 0.85rem 1.1rem;
+  width: 100%;
+  outline: none;
+  transition: border-color var(--transition), background var(--transition);
+}
+
+.input::placeholder {
+  color: var(--gray);
+}
+
+.input:focus {
+  border-color: var(--purple);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* ========== HOME SCREEN ========== */
+#screen-home {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 2rem 1.5rem;
+}
+
+.home-content {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+.logo-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.logo-badge {
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: var(--yellow);
+  background: rgba(255, 203, 92, 0.15);
+  padding: 0.35rem 0.9rem;
+  border-radius: var(--radius-full);
+  animation: pulse-badge 2.5s ease-in-out infinite;
+}
+
+@keyframes pulse-badge {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.85; transform: scale(1.03); }
+}
+
+.logo {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.05;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+}
+
+.logo-truth {
+  font-size: clamp(2.8rem, 12vw, 4rem);
+  background: linear-gradient(135deg, var(--purple), var(--pink));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.logo-or {
+  font-size: clamp(1.1rem, 4vw, 1.4rem);
+  color: var(--yellow);
+  font-weight: 500;
+  letter-spacing: 0.3em;
+}
+
+.logo-dare {
+  font-size: clamp(2.8rem, 12vw, 4rem);
+  background: linear-gradient(135deg, var(--coral), var(--yellow));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.tagline {
+  font-size: 1rem;
+  color: var(--gray);
+  font-weight: 500;
+}
+
+.home-actions {
+  width: 100%;
+  max-width: 280px;
+}
+
+.home-decor .star {
+  position: absolute;
+  font-size: 1.2rem;
+  color: var(--yellow);
+  opacity: 0.6;
+  animation: twinkle 3s ease-in-out infinite;
+}
+
+.star-1 { top: 8%; left: 8%; animation-delay: 0s; }
+.star-2 { top: 15%; right: 12%; animation-delay: 1s; font-size: 0.9rem; }
+.star-3 { bottom: 25%; left: 15%; animation-delay: 1.8s; font-size: 1rem; }
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 0.9; transform: scale(1.2); }
+}
+
+/* ========== PLAYERS SCREEN ========== */
+.players-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  flex: 1;
+}
+
+.add-player-row {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.add-player-row .input {
+  flex: 1;
+}
+
+.add-player-row .btn {
+  flex-shrink: 0;
+  padding: 0.85rem 1.2rem;
+}
+
+.hint {
+  font-size: 0.85rem;
+  color: var(--gray);
+  text-align: center;
+}
+
+.players-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  flex: 1;
+  min-height: 120px;
+  max-height: 50vh;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.player-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1.5px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius);
+  padding: 0.85rem 1rem;
+  animation: cardIn 0.3s ease;
+}
+
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.player-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: var(--white);
+  flex-shrink: 0;
+}
+
+.player-name {
+  flex: 1;
+  font-weight: 600;
+  font-size: 1.05rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.player-name-input {
+  flex: 1;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 1.05rem;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1.5px solid var(--purple);
+  border-radius: 8px;
+  color: var(--cream);
+  padding: 0.3rem 0.6rem;
+  outline: none;
+}
+
+.player-actions {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.btn-icon {
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--cream);
+  border-radius: 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  transition: background var(--transition), transform var(--transition);
+}
+
+.btn-icon:hover,
+.btn-icon:focus-visible {
+  background: rgba(255, 255, 255, 0.16);
+  outline: none;
+}
+
+.btn-icon:active {
+  transform: scale(0.9);
+}
+
+.btn-icon.danger:hover {
+  background: rgba(217, 79, 145, 0.3);
+  color: var(--pink);
+}
+
+#btn-start-round {
+  margin-top: auto;
+  flex-shrink: 0;
+}
+
+/* ========== MODE SCREEN ========== */
+.mode-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  flex: 1;
+  text-align: center;
+}
+
+.current-player-label {
+  font-size: 0.9rem;
+  color: var(--gray);
+  font-weight: 500;
+}
+
+.current-player-name {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: var(--cream);
+  margin-bottom: 0.5rem;
+}
+
+.mode-hint {
+  font-size: 0.95rem;
+  color: var(--gray);
+  margin-bottom: 0.5rem;
+}
+
+.mode-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  width: 100%;
+  margin: 1rem 0;
+}
+
+.mode-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1.75rem 1rem;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: transform var(--transition), box-shadow var(--transition);
+  -webkit-tap-highlight-color: transparent;
+  position: relative;
+  overflow: hidden;
+}
+
+.mode-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity var(--transition);
+  background: radial-gradient(circle at center, rgba(255,255,255,0.15), transparent 70%);
+}
+
+.mode-card:hover::before,
+.mode-card:focus-visible::before {
+  opacity: 1;
+}
+
+.mode-card:active {
+  transform: scale(0.96);
+}
+
+.mode-truth {
+  background: linear-gradient(160deg, #5B3FCF 0%, var(--purple) 50%, #9B6BFF 100%);
+  box-shadow: 0 8px 28px rgba(118, 87, 232, 0.4);
+  color: var(--white);
+}
+
+.mode-dare {
+  background: linear-gradient(160deg, #C93A70 0%, var(--pink) 50%, var(--coral) 100%);
+  box-shadow: 0 8px 28px rgba(217, 79, 145, 0.4);
+  color: var(--white);
+}
+
+.mode-card:hover,
+.mode-card:focus-visible {
+  transform: translateY(-4px);
+  outline: none;
+}
+
+.mode-icon {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1;
+  opacity: 0.9;
+}
+
+.mode-title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.mode-desc {
+  font-size: 0.8rem;
+  opacity: 0.8;
+  font-weight: 500;
+}
+
+#btn-end-game {
+  margin-top: auto;
+}
+
+/* ========== GAME SCREEN ========== */
+.game-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  flex: 1;
+  text-align: center;
+}
+
+.task-card {
+  width: 100%;
+  background: linear-gradient(165deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.04) 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  border-radius: 24px;
+  padding: 2rem 1.5rem;
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  box-shadow: var(--shadow);
+  animation: taskReveal 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  margin: 0.5rem 0 1.5rem;
+}
+
+@keyframes taskReveal {
+  from {
+    opacity: 0;
+    transform: scale(0.88) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.task-type {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  padding: 0.35rem 1rem;
+  border-radius: var(--radius-full);
+  text-transform: uppercase;
+}
+
+.task-type.truth {
+  background: rgba(118, 87, 232, 0.25);
+  color: #C4B0FF;
+}
+
+.task-type.dare {
+  background: rgba(217, 79, 145, 0.25);
+  color: #FFA0C8;
+}
+
+.task-text {
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.55;
+  color: var(--cream);
+  max-width: 100%;
+  word-wrap: break-word;
+}
+
+.game-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 100%;
+  margin-top: auto;
+}
+
+/* ========== RESULTS SCREEN ========== */
+#screen-results {
+  justify-content: center;
+  padding: 2rem 1.25rem;
+}
+
+.results-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  width: 100%;
+  position: relative;
+}
+
+.results-title {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--yellow), var(--coral));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.results-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+}
+
+.result-card {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1.5px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.35rem;
+  text-align: center;
+  animation: resultIn 0.5s ease backwards;
+}
+
+.result-card:nth-child(1) { animation-delay: 0.1s; }
+.result-card:nth-child(2) { animation-delay: 0.25s; }
+.result-card:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes resultIn {
+  from { opacity: 0; transform: translateY(16px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.result-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 0.4rem;
+  opacity: 0.85;
+}
+
+.result-label.looser { color: var(--pink); }
+.result-label.dare-king { color: var(--coral); }
+.result-label.truth-king { color: var(--purple); }
+
+.result-name {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--cream);
+}
+
+.result-stat {
+  font-size: 0.85rem;
+  color: var(--gray);
+  margin-top: 0.25rem;
+}
+
+.results-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+/* Confetti */
+.confetti-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.confetti-piece {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  top: -20px;
+  border-radius: 2px;
+  animation: confettiFall linear forwards;
+}
+
+@keyframes confettiFall {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 18, 35, 0.75);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 1.5rem;
+  opacity: 1;
+  transition: opacity 0.25s ease;
+}
+
+.modal-overlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.modal {
+  background: var(--dark-soft);
+  border: 1.5px solid rgba(255, 255, 255, 0.1);
+  border-radius: 24px;
+  padding: 1.75rem;
+  max-width: 340px;
+  width: 100%;
+  text-align: center;
+  box-shadow: var(--shadow-lg);
+  animation: modalIn 0.3s ease;
+}
+
+@keyframes modalIn {
+  from { opacity: 0; transform: scale(0.92) translateY(10px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.modal-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 0.6rem;
+}
+
+.modal-text {
+  font-size: 0.95rem;
+  color: var(--gray);
+  margin-bottom: 1.5rem;
+  line-height: 1.5;
+}
+
+.modal-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (min-width: 768px) {
+  #app {
+    max-width: 480px;
+    box-shadow: 0 0 80px rgba(118, 87, 232, 0.15);
+  }
+
+  .screen {
+    padding: 1.75rem 2rem 2.5rem;
+  }
+
+  .logo-truth,
+  .logo-dare {
+    font-size: 4.2rem;
+  }
+
+  .mode-cards {
+    gap: 1.25rem;
+  }
+
+  .mode-card {
+    padding: 2rem 1.25rem;
+  }
+
+  .task-text {
+    font-size: 1.25rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  body {
+    background: radial-gradient(ellipse at 30% 20%, #3A2A6B 0%, var(--dark) 50%, #1E1C2E 100%);
+  }
+
+  #app {
+    max-width: 440px;
+    margin: 2rem auto;
+    min-height: calc(100dvh - 4rem);
+    border-radius: 28px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    overflow: hidden;
+  }
+
+  .screen {
+    border-radius: 28px;
+  }
+}
+
+/* Mobile small */
+@media (max-width: 374px) {
+  .logo-truth,
+  .logo-dare {
+    font-size: 2.4rem;
+  }
+
+  .mode-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .task-text {
+    font-size: 1.05rem;
+  }
+
+  .btn-large {
+    font-size: 1.05rem;
+    padding: 1rem 1.5rem;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .shape {
+    animation: none;
+  }
+}
+
+/* Landscape mobile */
+@media (max-height: 500px) and (orientation: landscape) {
+  .screen {
+    padding: 0.75rem 1.25rem 1rem;
+  }
+
+  .home-content {
+    gap: 1.25rem;
+  }
+
+  .logo-truth,
+  .logo-dare {
+    font-size: 2rem;
+  }
+
+  .task-card {
+    min-height: 120px;
+    padding: 1.25rem 1rem;
+    margin: 0.25rem 0 0.75rem;
+  }
+
+  .mode-card {
+    padding: 1rem 0.75rem;
+  }
+
+  .mode-icon {
+    font-size: 1.75rem;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <div id="app">
+    <!-- Decorative background elements -->
+    <div class="bg-shapes" aria-hidden="true">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+      <div class="shape shape-3"></div>
+      <div class="shape shape-4"></div>
+      <div class="shape shape-5"></div>
+    </div>
+
+    <!-- SCREEN 1: HOME -->
+    <section id="screen-home" class="screen active">
+      <div class="home-content">
+        <div class="logo-wrap">
+          <div class="logo-badge">PARTY EDITION</div>
+          <h1 class="logo">
+            <span class="logo-truth">TRUTH</span>
+            <span class="logo-or">OR</span>
+            <span class="logo-dare">DARE</span>
+          </h1>
+          <p class="tagline">Игра для смелых компаний</p>
+        </div>
+        <div class="home-actions">
+          <button id="btn-start" class="btn btn-primary btn-large">
+            <span>НАЧАТЬ ИГРУ</span>
+          </button>
+        </div>
+        <div class="home-decor">
+          <div class="star star-1">★</div>
+          <div class="star star-2">★</div>
+          <div class="star star-3">★</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: PLAYERS SETUP -->
+    <section id="screen-players" class="screen">
+      <div class="screen-header">
+        <button class="btn-back" data-back="home" aria-label="Назад">←</button>
+        <h2 class="screen-title">Игроки</h2>
+        <div class="header-spacer"></div>
+      </div>
+      <div class="players-content">
+        <div class="add-player-row">
+          <input type="text" id="player-input" class="input" placeholder="Имя игрока" maxlength="20" autocomplete="off">
+          <button id="btn-add-player" class="btn btn-secondary">Добавить</button>
+        </div>
+        <p class="hint" id="players-hint">Минимум 2 игрока</p>
+        <div id="players-list" class="players-list"></div>
+        <button id="btn-start-round" class="btn btn-primary btn-large" disabled>
+          НАЧАТЬ РАУНД
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: MODE SELECTION -->
+    <section id="screen-mode" class="screen">
+      <div class="screen-header">
+        <button class="btn-back" data-back="players" aria-label="Назад">←</button>
+        <h2 class="screen-title">Выбор</h2>
+        <div class="header-spacer"></div>
+      </div>
+      <div class="mode-content">
+        <p class="current-player-label">Сейчас ходит:</p>
+        <h3 id="mode-player-name" class="current-player-name">Игрок</h3>
+        <p class="mode-hint">Выбери Правду или Действие</p>
+        <div class="mode-cards">
+          <button id="btn-mode-truth" class="mode-card mode-truth">
+            <span class="mode-icon">?</span>
+            <span class="mode-title">ПРАВДА</span>
+            <span class="mode-desc">Ответь честно</span>
+          </button>
+          <button id="btn-mode-dare" class="mode-card mode-dare">
+            <span class="mode-icon">!</span>
+            <span class="mode-title">ДЕЙСТВИЕ</span>
+            <span class="mode-desc">Выполни задание</span>
+          </button>
+        </div>
+        <button id="btn-end-game" class="btn btn-ghost">Завершить игру</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 4: GAME (Task Card) -->
+    <section id="screen-game" class="screen">
+      <div class="screen-header">
+        <button class="btn-back" data-back="mode" aria-label="Назад">←</button>
+        <div class="round-info">
+          <span id="round-number">Раунд 1</span>
+        </div>
+        <div class="header-spacer"></div>
+      </div>
+      <div class="game-content">
+        <p class="current-player-label">Игрок</p>
+        <h3 id="game-player-name" class="current-player-name">Игрок</h3>
+        <div id="task-card" class="task-card">
+          <div class="task-type" id="task-type">ПРАВДА</div>
+          <p class="task-text" id="task-text">Задание появится здесь</p>
+        </div>
+        <div class="game-actions">
+          <button id="btn-done" class="btn btn-primary btn-large">ВЫПОЛНЕНО</button>
+          <button id="btn-skip" class="btn btn-secondary">ПРОПУСТИТЬ</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 5: RESULTS -->
+    <section id="screen-results" class="screen">
+      <div class="results-content">
+        <h2 class="results-title">Итоги игры</h2>
+        <div id="confetti-container" class="confetti-container" aria-hidden="true"></div>
+        <div id="results-list" class="results-list"></div>
+        <div class="results-actions">
+          <button id="btn-play-again" class="btn btn-primary btn-large">ИГРАТЬ СНОВА</button>
+          <button id="btn-home" class="btn btn-secondary">НА ГЛАВНУЮ</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Toast / Modal for reshuffle -->
+    <div id="modal-overlay" class="modal-overlay hidden">
+      <div class="modal">
+        <h3 class="modal-title" id="modal-title">Карточки закончились</h3>
+        <p class="modal-text" id="modal-text">Все задания этого типа использованы. Перемешать и начать заново?</p>
+        <div class="modal-actions">
+          <button id="modal-confirm" class="btn btn-primary">Перемешать</button>
+          <button id="modal-cancel" class="btn btn-secondary">Отмена</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+/**
+ * TRUTH OR DARE — Party Edition
+ * Vanilla JS game engine
+ */
+
+(function () {
+  'use strict';
+
+  // ========== TASK DATABASE ==========
+  const TRUTH_POOL = [
+    // Family / Childhood
+    'Какой самый болезненный момент из твоего детства ты до сих пор помнишь в деталях?',
+    'Что тебе говорили родители, что до сих пор влияет на твою самооценку?',
+    'Какой секрет ты скрываешь от своей семьи прямо сейчас?',
+    'Кого из членов семьи ты любишь меньше всего и почему?',
+    'Что самое ужасное тебе приходилось скрывать от родителей?',
+    'Был ли момент, когда ты стыдился своих родителей перед другими? Что произошло?',
+    'Какой семейный конфликт оставил самый глубокий след?',
+    'Что ты никогда не простишь члену своей семьи?',
+    'Какое самое унизительное наказание ты получал в детстве?',
+    'Ты когда-нибудь желал, чтобы у тебя была другая семья? В какой момент?',
+    'Что тебе говорили в детстве, что ты до сих пор считаешь ложью?',
+    'Какой момент из прошлого не даёт тебе спать по ночам?',
+    'Что ты сделал в жизни, о чём жалеешь настолько, что не можешь это забыть?',
+    'Какой самый большой страх ты унаследовал от родителей?',
+    'Ты когда-нибудь лгал родителям о чём-то серьёзном? О чём именно?',
+    'Что самое жестокое ты сделал другому человеку?',
+    'Какой момент в жизни заставил тебя плакать навзрыд в последний раз?',
+    'Что ты скрываешь о своём детстве от друзей?',
+    'Какой семейный секрет тебе раскрыли, о котором ты жалел, что узнал?',
+    'Что тебе говорили в детстве о твоей внешности?',
+    'Какой момент из прошлого ты бы вычеркнул, если бы мог?',
+    'Ты когда-нибудь чувствовал, что родители тебя не любят? В какой ситуации?',
+    'Какой самый большой стыд ты испытывал перед членами семьи?',
+    'Что ты сделал, что заставило кого-то из близких плакать?',
+    'Какой момент в жизни заставил тебя усомниться в себе навсегда?',
+    'Что ты никогда не расскажешь родителям?',
+    'Какой поступок из детства тебе до сих пор стыдно вспоминать?',
+    'Ты когда-нибудь думал о том, что тебя не должно было быть?',
+    'Какой разговор с кем-то из семьи ты хотел бы переиграть?',
+    'Что самое обидное тебе говорили в детстве?',
+    'Какой момент из прошлого заставил тебя изменить мнение о себе?',
+    'Ты когда-нибудь предавал доверие близкого человека? Что случилось?',
+    'Что ты сделал, что повлияло на чью-то жизнь необратимо?',
+    'Какой самый большой секрет ты хранишь от всех?',
+    'Что бы ты сказал своему 10-летнему себе, если бы мог?',
+    'Какой момент из прошлого заставил тебя чувствовать себя ничтожеством?',
+    'Ты когда-нибудь врал о смерти или болезни, чтобы избежать чего-то?',
+    'Что самое страшное тебе приходилось говорить родителям?',
+    'Какой семейный момент ты вспоминаешь с содроганием?',
+    'Что ты сделал в жизни, что заставило тебя краснеть через годы?',
+    'Какой разговор с близким человеком ты до сих пор не можешь забыть?',
+    'Ты когда-нибудь обвинял родителей в своих проблемах? Справедливо ли?',
+    'Что самое тяжёлое ты узнал о своей семье?',
+    'Какой момент из прошлого заставил тебя чувствовать себя одиноким полностью?',
+    'Что бы ты хотел стереть из памяти навсегда?',
+    'Ты когда-нибудь чувствовал, что ты — причина раздора в семье?',
+    'Какой самый большой комплимент от родителей ты запомнил?',
+    'Что ты сделал, что разрушило чьи-то отношения?',
+    'Какой момент из детства до сих пор влияет на твои решения?',
+    'Что ты никогда никому не расскажешь о своей семье?',
+    // Spicy / Personal
+    'Тебя когда-нибудь выгуливали на поводке по коридору?',
+    'Самая кринжовая ситуация связанная с кем-нибудь из присутствующих?',
+    'Ты когда-нибудь стонала в общественном месте чтобы твоей подружке было неловко?',
+    'Ты когда-нибудь готовил бражку из протухшего варенья и водки?',
+    'Ты когда-нибудь целовалась с усатым мужчиной в красной кепке?',
+    'Ты когда-нибудь занималась сексом в баре с незнакомым женатым мужчиной на 10 лет старше тебя?',
+    'Тебе скидывал дикпик чемпион по бильярду?',
+    'Ты когда-нибудь смотрела стрёмные мэшапы накуренная?',
+    'Ты когда-нибудь проводила конкурс на латяо?',
+    'Перечисли все ситуации, которые вспомнишь, где ты пила белый русский',
+    // Intimate
+    'В каком самом необычном месте ты занимался сексом?',
+    'Какое количество половых партнёров у тебя было?',
+    'Какая твоя самая любимая поза и почему?',
+    'Ты когда-нибудь занимался сексом с кем-то из присутствующих? С кем?',
+    'Какой самый странный предмет ты использовал в качестве игрушки?',
+    'Ты когда-нибудь занимался сексом на рабочем месте / в школе / в вузе?',
+    'Какая самая безумная вещь, которую ты делал ради секса?',
+    'Ты когда-нибудь соглашался на секс без желания? Почему?',
+    'Какой самый большой секрет о твоей интимной жизни?',
+    'С кем из знаменитостей ты бы хотел переспать и почему?',
+    'Ты когда-нибудь занимался сексом втроём / групповухой?',
+    'Какая самая длинная пауза без секса у тебя была?',
+    'Ты когда-нибудь симулировал оргазм? С кем и почему?',
+    'Какой самый неприятный сексуальный опыт у тебя был?',
+    'Ты когда-нибудь занимался сексом с бывшим партнёром друга / подруги?',
+    'Какая самая экстремальная вещь, которую ты пробовал в постели?',
+    'Ты когда-нибудь отправлял интимные фото? Кому?',
+    'Какой возраст был у твоего первого партнёра?',
+    'Ты когда-нибудь изменял? Расскажи подробности.',
+    'Какая самая странная фантазия, которая тебя возбуждает?',
+    'Ты когда-нибудь занимался сексом с незнакомцем?',
+    'Какое самое неловкое место, где тебя застали во время секса?',
+    'Ты когда-нибудь использовал еду во время секса? Что именно?',
+    'Какая самая грязная вещь, которую ты говорил в постели?',
+    'Ты когда-нибудь занимался сексом под наркотиками / алкоголем? Как это было?',
+    'С кем из присутствующих ты бы точно переспал(а), если бы не было последствий?',
+    'Какой твой самый большой сексуальный стыд?',
+    'Ты когда-нибудь платил(а) за секс или получал(а) деньги за него?',
+    'Какая самая необычная часть тела, которая тебя заводит?',
+    'Ты когда-нибудь занимался сексом с человеком старше тебя на 10+ лет?',
+    'Какое самое интимное, что ты делал с кем-то, о чём никто не знает?',
+    'Ты когда-нибудь подглядывал(а) за кем-то? За кем?',
+    'Какая самая длинная ночь секса у тебя была?',
+    'Ты когда-нибудь симулировал(а) чувства ради секса?',
+    'Какой самый странный звук ты издавал(а) во время секса?',
+    'Ты когда-нибудь занимался сексом в общественном месте, где вас могли увидеть?',
+    'Какая самая большая разница в возрасте с партнёром была у тебя?',
+    'Ты когда-нибудь пробовал(а) БДСМ? Что именно?',
+    'Какое самое странное место на теле, где у тебя была эрогенная зона?',
+    'Ты когда-нибудь занимался сексом с двумя людьми за одну ночь?',
+    'Какая самая грязная мысль о ком-то из присутствующих тебя посещала?',
+    'Ты когда-нибудь притворялся(лась) девственником/девственницей?',
+    'Какое самое странное, что ты находил(а) в чужой постели?',
+    'Ты когда-нибудь занимался сексом с человеком, чьё имя не помнил(а)?',
+    'Какая самая интимная вещь, которую ты делал(а) на камеру?',
+    'Ты когда-нибудь испытывал(а) возбуждение к кому-то из родственников?',
+    'Какое самое неловкое, что случалось с тобой во время секса?',
+    'Ты когда-нибудь занимался сексом с человеком, который тебе не нравился?',
+    'Какая самая большая ложь, которую ты говорил(а) о своём сексуальном опыте?',
+    'О ком из присутствующих у тебя были интимные фантазии?',
+    // Money / Politics / Social
+    'Кто в вашей паре зарабатывает больше и как это влияет на отношения?',
+    'Ты бы женился(лась) на человеке без денег, но с большой любовью?',
+    'Ты считаешь, что женщина должна заниматься домом, а мужчина зарабатывать?',
+    'Ты когда-нибудь думал(а), что твой партнёр — «тарелочник»?',
+    'Какой самый большой финансовый секрет ты скрываешь от партнёра?',
+    'Ты бы простил(а) измену, если бы партнёр зарабатывал миллионы?',
+    'Кто из присутствующих, по твоему мнению, умрёт в одиночестве?',
+    'Ты считаешь, что феминизм — это проблема или решение?',
+    'Какой политический взгляд у тебя, который ты скрываешь от друзей?',
+    'Ты бы голосовал(а) за кандидата, который обещает деньги, но нарушает права?',
+    'Кто из присутствующих, по-твоему, предаст друга ради денег?',
+    'Ты считаешь, что богатые должны платить больше налогов?',
+    'Какой самый большой спор о деньгах у тебя был с партнёром?',
+    'Ты бы украл(а) миллион, если бы никто не узнал?',
+    'Кто из присутствующих, по-твоему, живёт за чужой счёт?',
+    'Ты считаешь, что мужчина должен платить на первом свидании?',
+    'Какой самый большой финансовый провал у тебя был?',
+    'Ты бы бросил(а) партнёра, если бы он обанкротился?',
+    'Кто из присутствующих, по-твоему, никогда не сможет построить отношения?',
+    'Ты считаешь, что государство должно контролировать рождаемость?',
+    'Какой самый большой секрет о твоих доходах?',
+    'Ты бы продал(а) друга за 100 000 долларов?',
+    'Кто из присутствующих, по-твоему, самый жадный?',
+    'Ты считаешь, что женщины и мужчины равны во всём?',
+    'Какой политический режим, по-твоему, самый эффективный?',
+    'Ты бы согласился(лась) на брак по расчёту ради денег?',
+    'Кто из присутствующих, по-твоему, изменит партнёру при первой возможности?',
+    'Ты считаешь, что налоги — это воровство?',
+    'Какой самый большой финансовый риск ты бы взял(а) ради любви?',
+    'Ты бы отдал(а) все деньги на лечение чужого человека?',
+    'Кто из присутствующих, по-твоему, самый лицемерный?',
+    'Ты считаешь, что иммигранты должны получать те же права, что и граждане?',
+    'Какой самый большой финансовый компромисс ты совершил(а) ради отношений?',
+    'Ты бы предал(а) свою страну за деньги?',
+    'Кто из присутствующих, по-твоему, умрёт бедным?',
+    'Ты считаешь, что религия должна влиять на законы?',
+    'Какой самый большой секрет о твоих тратах?',
+    'Ты бы женился(лась) на человеке другой политической ориентации?',
+    'Кто из присутствующих, по-твоему, никогда не вернёт долг?',
+    'Ты считаешь, что бездомные сами виноваты в своём положении?',
+    'Какой самый большой финансовый урок ты получил(а) от партнёра?',
+    'Ты бы проголосовал(а) за диктатора, если бы он дал тебе миллион?',
+    'Кто из присутствующих, по-твоему, самый завистливый?',
+    'Ты считаешь, что мужчины и женщины по-разному относятся к деньгам?',
+    'Какой самый большой финансовый обман ты совершил(а)?',
+    'Ты бы поддержал(а) войну, если бы она принесла тебе прибыль?',
+    'Кто из присутствующих, по-твоему, самый безответственный?',
+    'Ты считаешь, что богатство — это признак ума или удачи?',
+    'Какой самый большой финансовый секрет твоей семьи?',
+    'Ты бы убил(а) человека за миллион долларов, если бы никто не узнал?',
+    // Moral dilemmas
+    'Что бы ты сделал, если бы узнал, что твой лучший друг убил человека?',
+    'Что бы ты выбрал: спасти свою мать или партнёра из горящего дома?',
+    'Что бы ты сделал, если бы твой партнёр признался в измене на смертном одре?',
+    'Ты бы сдал(а) своего ребёнка в детдом, если бы он родился с тяжёлой инвалидностью?',
+    'Что бы ты сделал, если бы нашёл кошелёк с миллионом?',
+    'Ты бы спас(ла) себя или группу незнакомцев при пожаре?',
+    'Что бы ты сделал, если бы твой партнёр сказал, что не хочет детей после 5 лет брака?',
+    'Ты бы пожертвовал(а) своей мечтой ради мечты партнёра?',
+    'Что бы ты выбрал: жить в богатстве без любви или в бедности с любовью?',
+    'Ты бы сказал(а) правду, которая разрушит семью друга, или промолчал(а)?',
+    'Что бы ты сделал, если бы твой ребёнок сказал, что хочет умереть?',
+    'Ты бы сдал(а) родителей в полицию, если бы узнал(а) об их преступлении?',
+    'Что бы ты выбрал: спасти весь мир, но потерять близких?',
+    'Ты бы убил(а) человека, чтобы спасти жизнь другого?',
+    'Что бы ты сделал, если бы узнал, что твой партнёр тебя не любит, но зависит от тебя?',
+    'Ты бы отказался(лась) от любимого дела ради денег?',
+    'Что бы ты выбрал: никогда не любить или никогда не быть любимым?',
+    'Ты бы сдал(а) друга, который совершил преступление, ради справедливости?',
+    'Что бы ты сделал, если бы твой ребёнок выбрал жизнь, которую ты не одобряешь?',
+    'Ты бы остался(лась) с человеком, который убил твоего родственника, но изменился?',
+    'Что бы ты выбрал: спасти 1000 незнакомцев или своего ребёнка?',
+    'Ты бы простил(а) партнёра, который скрывал смертельную болезнь?',
+    'Что бы ты сделал, если бы узнал(а), что тебя удочерили в зрелом возрасте?',
+    'Ты бы отказался(лась) от себя ради чужого счастья?',
+    'Что бы ты выбрал: жить в прошлом или знать будущее?',
+    'Ты бы сдал(а) коллегу, который ворует, если бы это разрушило его жизнь?',
+    'Что бы ты сделал, если бы твой партнёр поднял на тебя руку один раз?',
+    'Ты бы спас(ла) жизнь врагу или дал(а) умереть другу?',
+    'Что бы ты выбрал: никогда не чувствовать боли или никогда не чувствовать радости?',
+    'Ты бы рассказал(а) партнёру о фантазиях, которые его шокируют?',
+    'Что бы ты сделал, если бы твоя мать сказала, что ненавидит тебя?',
+    'Ты бы отказался(лась) от ребёнка ради карьеры?',
+    'Что бы ты выбрал: быть самым умным или самым любимым?',
+    'Ты бы убил(а) диктатора, зная, что умрёшь сам(а)?',
+    'Что бы ты сделал, если бы твой лучший друг влюбился в твоего партнёра?',
+    'Ты бы простил(а) измену, если бы это был единственный раз?',
+    'Что бы ты выбрал: забыть все травмы или помнить всё, но без боли?',
+    'Ты бы сдал(а) анонимно человека, который готовит теракт?',
+    'Что бы ты сделал, если бы твой ребёнок совершил убийство?',
+    'Ты бы пожертвовал(а) своей жизнью ради спасения незнакомца?',
+    'Что бы ты выбрал: жить вечно или умереть молодым, но любимым?',
+    'Ты бы рассказал(а) партнёру о своей самой тёмной тайне?',
+    'Что бы ты сделал, если бы узнал, что твой отец — насильник?',
+    'Ты бы отказался(лась) от мечты ради семьи?',
+    'Что бы ты выбрал: никогда не видеть близких или знать, что они страдают?',
+    'Ты бы сдал(а) брата в полицию за преступление?',
+    'Что бы ты сделал, если бы твой партнёр попросил открытые отношения?',
+    'Ты бы спас(ла) ребёнка ценой жизни своего питомца?',
+    'Что бы ты выбрал: быть одиноким гением или счастливым дураком?',
+    'Ты бы убил(а) себя, чтобы спасти жизнь 10 людей?',
+    // Life / Dreams
+    'О чём ты мечтал(а) в детстве и почему это не сбылось?',
+    'Какая самая большая мечта, которую ты до сих пор не реализовал(а)?',
+    'Что для тебя значит счастье?',
+    'Какой самый важный жизненный урок ты получил(а)?',
+    'Кем бы ты стал(а), если бы не было ограничений?',
+    'Что бы ты сделал(а), если бы у тебя был миллион долларов?',
+    'Какая твоя самая большая ценность в жизни?',
+    'Что тебя вдохновляет больше всего?',
+    'Какой самый счастливый момент в твоей жизни?',
+    'Что бы ты хотел(а) изменить в мире?',
+    'Какая книга или фильм изменили твоё мировоззрение?',
+    'Что для тебя значит дружба?',
+    'Какой человек оказал наибольшее влияние на твою жизнь?',
+    'Что ты ценишь в людях больше всего?',
+    'Какая твоя самая большая гордость?',
+    'Что бы ты делал(а), если бы знал(а), что умрёшь через год?',
+    'Какая твоя самая большая слабость?',
+    'Что для тебя значит любовь?',
+    'Какой самый важный выбор ты сделал(а) в жизни?',
+    'Что тебя делает счастливым(ой) каждый день?',
+    'Какая твоя самая большая мечта на ближайшие 5 лет?',
+    'Что бы ты хотел(а) сказать своему будущему себе?',
+    'Какой самый ценный подарок ты получал(а)?',
+    'Что для тебя значит успех?',
+    'Какая твоя самая большая сила?',
+    'Что бы ты сделал(а), если бы никто не осуждал?',
+    'Какое место на Земле ты мечтаешь посетить?',
+    'Что для тебя значит семья?',
+    'Какой самый важный человек в твоей жизни сейчас?',
+    'Что бы ты хотел(а) изменить в своём прошлом?',
+    'Какая твоя самая большая страсть?',
+    'Что для тебя значит свобода?',
+    'Какой самый смелый поступок ты совершил(а)?',
+    'Что бы ты хотел(а) оставить после себя?',
+    'Какая твоя самая большая цель?',
+    'Что для тебя значит верность?',
+    'Какой самый важный совет ты получил(а) в жизни?',
+    'Что бы ты сделал(а), если бы мог(ла) вернуться в прошлое на день?',
+    'Какая твоя самая большая благодарность?',
+    'Что для тебя значит честность?',
+    'Какой самый большой риск ты бы хотел(а) попробовать?',
+    'Что бы ты хотел(а) изменить в себе?',
+    'Какая твоя самая большая надежда?',
+    'Что для тебя значит красота?',
+    'Какой самый важный момент в твоей жизни?',
+    'Что бы ты сделал(а), если бы мог(ла) читать мысли?',
+    'Какая твоя самая большая мудрость?',
+    'Что для тебя значит дом?',
+    'Какой самый большой вызов ты принял(а) в жизни?',
+    'Что бы ты хотел(а) сказать миру?'
+  ];
+
+  const DARE_POOL = [
+    // Social / Physical contact
+    'Сделай массаж плеч соседу слева в течение 2 минут.',
+    'Скажи соседу справа, что ты чувствуешь к нему на самом деле.',
+    'Поцелуй в щёку третьего человека от тебя по часовой стрелке.',
+    'Обними самого высокого участника игры и не отпускай 30 секунд.',
+    'Скажи комплимент самому тихому участнику, который его смутит.',
+    'Проведи рукой по волосам ближайшей к тебе девушки.',
+    'Прошепчи на ухо ближайшему к тебе мужчине самую интимную вещь, которую ты о нём думаешь.',
+    'Сядь на колени к любому человеку мужского пола на 1 минуту.',
+    'Скажи любой девушке в комнате, что бы ты сделал(а) с ней, если бы вы были одни.',
+    'Поцелуй руку соседу слева.',
+    'Сделай комплимент фигуре человеку напротив тебя.',
+    'Обними трёх человек по очереди (соседа слева, соседа справа и человека напротив) и скажи каждому, что ты о нём думаешь.',
+    'Скажи на ухо соседу справа самое грязное, что ты думал(а) о нём.',
+    'Поцелуй в шею человеку со светлыми волосами.',
+    'Дай пощёчину (лёгкую) человеку с самыми тёмными волосами.',
+    'Скажи любому человеку мужского пола в комнате, что он тебя возбуждает.',
+    'Проведи пальцем по губам третьего человека от тебя против часовой стрелки.',
+    'Сядь рядом с человеком напротив и положи голову ему на плечо на 2 минуты.',
+    'Скажи трём людям по очереди (сосед слева, сосед справа, человек напротив), что ты о них думаешь в постели.',
+    'Погладь по голове самого низкого человека в комнате и скажи «ты хороший».',
+    'Поцелуй в ухо ближайшую к тебе девушку.',
+    'Скажи человеку с самыми длинными волосами, что ты хотел(а) бы с ним сделать наедине.',
+    'Обними любого человека женского пола сзади и прошепчи что-то на ухо.',
+    'Скажи соседу слева, что тебе в нём нравится больше всего.',
+    'Проведи рукой по спине человеку напротив.',
+    'Скажи ближайшему к тебе мужчине, что ты чувствуешь, когда он рядом.',
+    'Поцелуй в лоб самому волосатому человеку в комнате.',
+    'Скажи любому человеку мужского пола в комнате, что он мог бы тебя соблазнить.',
+    'Помассируй шею соседу справа в течение 1 минуты.',
+    'Скажи трём людям (сосед слева, сосед справа, человек напротив), кого из них ты бы выбрал(а) для ночи.',
+    'Поцелуй в нос человеку с самыми короткими волосами.',
+    'Скажи ближайшей к тебе девушке, что ты думаешь о её фигуре.',
+    'Обними человека напротив и не отпускай, пока он не попросит.',
+    'Скажи на ухо соседу слева самое интимное, что ты о нём думал(а).',
+    'Проведи рукой по бедру человеку с самыми тёмными волосами (если он согласен).',
+    'Скажи любой девушке в комнате, что ты хотел(а) бы с ней сделать в душе.',
+    'Поцелуй в плечо самому высокому человеку в комнате.',
+    'Скажи соседу справа, что ты чувствуешь, когда он на тебя смотрит.',
+    'Сядь на колени к любой девушке в комнате на 1 минуту.',
+    'Скажи человеку напротив, что ты думаешь о его голосе.',
+    'Обними ближайшего к тебе мужчину и скажи, что ты его любишь.',
+    'Скажи человеку со светлыми волосами, что ты хотел(а) бы с ним сделать на пляже.',
+    'Проведи пальцем по шее соседа слева.',
+    'Скажи самому волосатому человеку в комнате, что ты думаешь о его запахе.',
+    'Поцелуй в щёку третьего человека от тебя по часовой стрелке и скажи, что он особенный.',
+    'Скажи ближайшей к тебе девушке, что ты хотел(а) бы с ней сделать в машине.',
+    'Обними человека с самыми длинными волосами и прошепчи, что ты его хочешь.',
+    'Скажи соседу справа, что ты думаешь о его походке.',
+    'Проведи рукой по волосам самого низкого человека в комнате и скажи, что он красивый.',
+    'Скажи человеку напротив, что ты хотел(а) бы с ним сделать в постели.',
+    // Phone dares
+    'Покажи последние 10 фото в галерее соседу слева.',
+    'Позвони 3-му контакту и скажи «я тебя люблю» — пусть человек напротив слушает на громкой связи.',
+    'Выложи на свою страницу фото, которое выберут участники.',
+    'Поменяй аватарку на фото, которое выберут участники.',
+    'Покажи последние 5 переписок в мессенджере ближайшей к тебе девушке.',
+    'Позвони бывшему(ей) и скажи, что скучаешь, — пусть ближайший к тебе мужчина слушает.',
+    'Отправь случайному контакту сообщение «я тебя хочу» и покажи ответ человеку напротив.',
+    'Покажи скрытые фото в телефоне человеку с самыми тёмными волосами.',
+    'Позвони родителям и скажи шутку — на громкой связи для соседа слева.',
+    'Выложи сторис с текстом, который придумают участники.',
+    'Покажи последнее фото, которое ты сделал(а), самому высокому человеку в комнате.',
+    'Позвони 5-му контакту и скажи «я беременна(ен)» — пусть сосед справа слушает.',
+    'Отправь любому контакту фото своего лица с максимально странной миной и покажи ответ.',
+    'Покажи список заблокированных контактов ближайшему к тебе мужчине.',
+    'Позвони 1-му контакту и скажи «я тебя ненавижу» — на громкой связи.',
+    'Отправь голосовое сообщение любому контакту с сексуальным стоном и дай послушать.',
+    'Покажи последнее сообщение от любого контакта человеку с самыми короткими волосами.',
+    'Позвони 7-му контакту и скажи «давай встретимся» — пусть человек напротив слушает.',
+    'Выложи на страницу фото с подписью, которую придумают сосед слева и сосед справа.',
+    'Покажи все фото, которые ты удалил(а) за последний месяц.',
+    'Позвони 2-му контакту и скажи «я тебя хочу» — на громкой связи.',
+    'Отправь любому контакту сообщение «я тебя люблю» и покажи ответ.',
+    'Покажи последние 3 голосовых сообщения, которые ты отправил(а).',
+    'Позвони 10-му контакту и скажи «я тебя жду» — пусть сосед слева слушает.',
+    'Отправь маме сообщение-шутку и покажи ответ.',
+    'Покажи все фото, которые ты отправил(а) за последнюю неделю.',
+    'Позвони 4-му контакту и скажи «я тебя хочу прямо сейчас» — на громкой связи.',
+    'Отправь любому контакту фото своей ноги и покажи ответ.',
+    'Покажи последнее фото, которое ты получил(а), соседу справа.',
+    'Позвони 8-му контакту и скажи «я тебя люблю» — пусть слушает другой игрок.',
+    'Отправь любому контакту сообщение «я тебя ненавижу» и покажи ответ.',
+    'Покажи все фото, которые ты сделал(а) за последний день.',
+    'Позвони 6-му контакту и скажи «я хочу тебя видеть» — на громкой связи.',
+    'Отправь маме сообщение «я тебя люблю» и покажи ответ.',
+    'Покажи последние 5 фото, которые ты отправил(а) кому-то.',
+    'Позвони 9-му контакту и скажи «я тебя хочу» — пусть слушает другой игрок.',
+    'Отправь любому контакту фото своего лица с поцелуем и покажи ответ.',
+    'Покажи все фото, которые ты сохранил(а) из интернета за последний месяц.',
+    'Позвони 11-му контакту и скажи «я тебя люблю» — на громкой связи.',
+    'Отправь любому контакту сообщение «я тебя хочу» и покажи ответ.',
+    'Покажи последние 3 фото, которые ты сделал(а) в ванной.',
+    'Позвони 12-му контакту и скажи «я тебя жду» — пусть человек напротив слушает.',
+    'Отправь любому контакту фото своей руки и покажи ответ.',
+    'Покажи все фото, которые ты сделал(а) за последнюю неделю.',
+    'Позвони 13-му контакту и скажи «я тебя хочу» — на громкой связи.',
+    'Отправь маме сообщение-шутку «я тебя хочу» и покажи ответ.',
+    'Покажи последнее фото, которое ты отправил(а) в соцсетях.',
+    'Позвони 14-му контакту и скажи «я тебя люблю» — пусть слушает другой игрок.',
+    'Отправь любому контакту сообщение «я тебя хочу» и покажи ответ.',
+    // Physical exercises
+    'Отожмись 20 раз, считая вслух для соседа слева.',
+    'Сделай 30 приседаний, глядя в глаза человеку напротив.',
+    'Отожмись 15 раз с любым игроком мужского пола на спине (если согласен).',
+    'Сделай планку 1 минуту, пока ближайшая к тебе девушка считает время.',
+    'Пробеги 5 кругов вокруг комнаты, хлопая по плечу соседа справа на каждом круге.',
+    'Сделай 20 выпадов, называя имена трёх человек на каждый выпад.',
+    'Отожмись 10 раз на одной руке (или попробуй), пока кто-то считает.',
+    'Сделай 50 прыжков на месте, глядя на человека с самыми тёмными волосами.',
+    'Сделай 30 берпи, а человек со светлыми волосами комментирует каждое.',
+    'Пробеги 10 кругов вокруг комнаты, передавая «эстафету» соседу слева.',
+    'Сделай 50 прыжков на скакалке (или имитацию), пока кто-то держит счёт.',
+    'Отожмись 20 раз, глядя на самого волосатого человека в комнате.',
+    'Сделай 20 приседаний с любым игроком женского пола на плечах (если согласна).',
+    'Продержи планку 2 минуты, пока сосед справа рассказывает тебе что-то.',
+    'Сделай 15 отжиманий на кулаках, а кто-то считает.',
+    'Пробеги 15 кругов вокруг комнаты, крича имя человека напротив на каждом круге.',
+    'Сделай 30 выпадов, а третий человек от тебя считает.',
+    'Отожмись 15 раз с хлопком, глядя на самого низкого человека.',
+    'Сделай 20 берпи, а ближайший к тебе мужчина комментирует.',
+    'Продержи планку 1 минуту на одной руке (попробуй), пока кто-то считает.',
+    'Сделай 20 отжиманий с ногами на стуле, а сосед слева считает.',
+    'Пробеги 10 кругов вокруг комнаты, хлопая по ладони человека напротив.',
+    'Сделай 40 прыжков на одной ноге, глядя на ближайшую к тебе девушку.',
+    'Сделай 30 приседаний с прыжком, а кто-то считает.',
+    'Продержи планку 2 минуты, пока сосед справа рассказывает анекдоты.',
+    'Сделай 15 отжиманий на пальцах (или попробуй).',
+    'Пробеги 10 кругов, называя имена всех участников по очереди.',
+    'Сделай 30 выпадов с прыжком.',
+    'Отожмись 20 раз, глядя на третьего человека от тебя.',
+    'Сделай 20 берпи с хлопком.',
+    'Продержи планку 1.5 минуты с поднятой ногой.',
+    'Сделай 15 отжиманий с хлопком за спиной.',
+    'Пробеги 15 кругов, хлопая по плечу человека с длинными волосами.',
+    'Сделай 40 прыжков на месте с поднятыми руками.',
+    'Отожмись 25 раз.',
+    'Сделай 20 приседаний с любым игроком на спине (если согласен).',
+    'Продержи планку 2 минуты с поднятой рукой.',
+    'Сделай 10 отжиманий на одной ноге (попробуй).',
+    'Пробеги 20 кругов, крича имя человека напротив.',
+    'Сделай 30 выпадов с бутылками вместо гантелей.',
+    'Отожмись 20 раз с хлопком.',
+    'Сделай 25 берпи с прыжком.',
+    'Продержи планку 2 минуты с поднятой ногой и рукой.',
+    'Сделай 15 отжиманий с ногами на весу (попробуй).',
+    'Пробеги 15 кругов, хлопая по ладони человека с длинными волосами.',
+    'Сделай 50 прыжков на скакалке (или имитацию).',
+    'Отожмись 30 раз.',
+    'Сделай 25 приседаний с прыжком и хлопком.',
+    // Creative
+    'Напиши стихотворение про соседа слева (4 строки).',
+    'Скажи целое предложение на букву «Б», обращаясь к соседу справа.',
+    'Скажи целое предложение только на букву «А», глядя на человека напротив.',
+    'Спой песню про ближайшую к тебе девушку.',
+    'Нарисуй портрет самого высокого человека в комнате за 1 минуту.',
+    'Придумай рекламу для ближайшего к тебе мужчины.',
+    'Расскажи сказку про человека с самыми тёмными волосами.',
+    'Скажи целое предложение на букву «П», обращаясь к третьему человеку от тебя.',
+    'Спой частушку про самого низкого человека в комнате.',
+    'Придумай хокку про человека со светлыми волосами.',
+    'Напиши стихотворение про самого волосатого человека (8 строк).',
+    'Скажи целое предложение только на букву «О», глядя на соседа слева.',
+    'Придумай считалку про трёх человек.',
+    'Спой песню на английском про человека с длинными волосами.',
+    'Нарисуй карикатуру на ближайшую к тебе девушку.',
+    'Придумай загадку про ближайшего к тебе мужчину.',
+    'Скажи целое предложение на букву «К».',
+    'Спой рэп про человека напротив.',
+    'Напиши письмо соседу справа.',
+    'Придумай танец для самого высокого человека в комнате.',
+    'Скажи целое предложение только на букву «И».',
+    'Спой оперу про самого низкого человека в комнате.',
+    'Нарисуй комикс про ближайшую к тебе девушку.',
+    'Придумай считалку про самого волосатого человека.',
+    'Скажи целое предложение на букву «М».',
+    'Спой песню на любом иностранном языке про кого-то из присутствующих.',
+    'Напиши стихотворение про ближайшего к тебе мужчину (12 строк).',
+    'Придумай рекламный слоган для человека с длинными волосами.',
+    'Скажи целое предложение только на букву «У».',
+    'Спой песню на французском (или попробуй) про человека напротив.',
+    'Нарисуй шарж на соседа справа.',
+    'Придумай сказку про человека с короткими волосами.',
+    'Скажи целое предложение на букву «С».',
+    'Спой песню на немецком (или попробуй).',
+    'Напиши оду ближайшей к тебе девушке.',
+    'Придумай кричалку про самого волосатого человека.',
+    'Скажи целое предложение только на букву «Э».',
+    'Спой песню на испанском (или попробуй).',
+    'Нарисуй портрет ближайшего к тебе мужчины с закрытыми глазами.',
+    'Придумай детективную историю про человека со светлыми волосами.',
+    'Скажи целое предложение на букву «Т».',
+    'Спой песню на итальянском (или попробуй).',
+    'Напиши сонет соседу справа.',
+    'Придумай гимн для самого высокого человека.',
+    'Скажи целое предложение только на букву «Ю».',
+    'Нарисуй абстрактный портрет ближайшей к тебе девушки.',
+    'Придумай фантастическую историю про самого волосатого человека.',
+    'Скажи целое предложение на букву «Р».',
+    'Спой песню на японском (или попробуй) про ближайшего к тебе мужчину.',
+    // Intimate / Spicy dares
+    'Оближи ухо соседу слева (если согласен).',
+    'Нежно подыши в шею соседу справа в течение 30 секунд.',
+    'Шлёпни по ягодицам человека напротив (лёгко, с согласия).',
+    'Поцелуй в шею ближайшую к тебе девушку (с согласия).',
+    'Проведи языком по губам ближайшему к тебе мужчине (если он согласен).',
+    'Сядь на колени к человеку с тёмными волосами и прошепчи что-то на ухо.',
+    'Поцелуй в ключицу третьего человека от тебя (с согласия).',
+    'Проведи рукой по внутренней стороне бедра соседу слева (если он согласен).',
+    'Укуси за ухо соседа справа (нежно, с согласия).',
+    'Поцелуй в живот человеку напротив (с согласия).',
+    'Проведи языком по шее самому волосатому человеку (с согласия).',
+    'Шлёпни по ягодицам ближайшего к тебе мужчину и скажи «ты плохой» (с согласия).',
+    'Поцелуй в спину человеку со светлыми волосами (с согласия).',
+    'Проведи рукой по волосам ближайшей к тебе девушке и потяни (нежно).',
+    'Укуси за шею человека с длинными волосами (нежно, с согласия).',
+    'Поцелуй в плечо соседу слева.',
+    'Проведи языком по уху соседу справа (с согласия).',
+    'Шлёпни по ягодицам человеку напротив и скажи «ты хороший» (с согласия).',
+    'Поцелуй в грудь ближайшему к тебе мужчине (если он согласен).',
+    'Проведи рукой по животу человеку с короткими волосами.',
+    'Укуси за плечо третьего человека от тебя (нежно).',
+    'Поцелуй в ногу ближайшей к тебе девушке (с согласия).',
+    'Проведи языком по пальцам человеку напротив (с согласия).',
+    'Шлёпни по ягодицам соседу слева и скажи «ты мой» (с согласия).',
+    'Поцелуй в затылок человеку с тёмными волосами.',
+    'Проведи рукой по спине ближайшему к тебе мужчине под одеждой (с согласия).',
+    'Укуси за ухо соседу справа и прошепчи что-то.',
+    'Поцелуй в лодыжку человеку со светлыми волосами.',
+    'Проведи языком по шее самому высокому человеку (с согласия).',
+    'Шлёпни по ягодицам ближайшей к тебе девушке и скажи «ты секси» (с согласия).',
+    'Поцелуй в лоб человеку напротив и задержи губы.',
+    'Проведи рукой по бедру соседу слева под одеждой (если согласен).',
+    'Укуси за шею соседа справа и задержи (нежно).',
+    'Поцелуй в нос человеку с длинными волосами.',
+    'Проведи языком по спине третьему человеку от тебя (с согласия).',
+    'Шлёпни по ягодицам самому волосатому и скажи «ты горячий» (с согласия).',
+    'Поцелуй в щёку ближайшему к тебе мужчине и задержи.',
+    'Проведи рукой по волосам человеку с короткими волосами и прошепчи что-то.',
+    'Укуси за плечо человеку напротив и задержи (нежно).',
+    'Поцелуй в губы ближайшей к тебе девушке (если она согласна).',
+    'Проведи языком по животу соседу слева (с согласия).',
+    'Шлёпни по ягодицам человеку с тёмными волосами и скажи «ты мой» (с согласия).',
+    'Поцелуй в шею соседу справа и задержи.',
+    'Проведи рукой по спине человеку со светлыми волосами и поцарапай (нежно).',
+    'Укуси за ухо самому высокому и прошепчи «я тебя хочу» (с согласия).',
+    'Поцелуй в грудь ближайшему к тебе мужчине (если он согласен).',
+    'Проведи языком по губам третьему человеку от тебя (с согласия).',
+    'Шлёпни по ягодицам человеку напротив и скажи «ты мой» (с согласия).',
+    'Поцелуй в ключицу ближайшей к тебе девушке и задержи (с согласия).',
+    'Проведи рукой по внутренней стороне бедра самому волосатому и прошепчи «я тебя хочу» (с согласия).',
+    // Performance
+    'Расскажи про свой день сексуальными стонами, глядя на соседа слева.',
+    'Говори только шёпотом в течение 3 минут.',
+    'Изобрази оргазм в течение 10 секунд, глядя на ближайшую к тебе девушку.',
+    'Скажи «я тебя хочу» соседу слева, соседу справа и человеку напротив по очереди.',
+    'Говори только шёпотом в течение 5 минут.',
+    'Изобрази животное, которое тебя возбуждает.',
+    'Скажи «я тебя люблю» трём игрокам по очереди.',
+    'Изобрази сексуальный стон в течение 20 секунд.',
+    'Скажи «я тебя ненавижу» трём игрокам по очереди.',
+    'Изобрази, как ты занимаешься сексом с невидимым партнёром, стоя 30 секунд.',
+    'Скажи «я тебя хочу» трём игрокам шёпотом по очереди.',
+    'Изобрази оргазм в течение 20 секунд.',
+    'Скажи «я тебя люблю» трём игрокам шёпотом.',
+    'Изобрази, как ты стонешь в постели, 20 секунд.',
+    'Скажи «я тебя хочу» трём игрокам на ухо.',
+    'Изобрази сексуальный танец в течение 1 минуты.',
+    'Скажи «я тебя люблю» трём игрокам на ухо.',
+    'Изобрази, как ты целуешь невидимого партнёра, 30 секунд.',
+    'Скажи «я тебя хочу» трём игрокам в ухо.',
+    'Изобрази, как ты занимаешься сексом с невидимым партнёром, 1 минуту.',
+    'Скажи «я тебя люблю» трём игрокам в ухо.',
+    'Изобрази оргазм в течение 30 секунд.',
+    'Скажи «я тебя хочу» трём игрокам в лицо.',
+    'Изобрази, как ты стонешь в постели, 30 секунд.',
+    'Скажи «я тебя люблю» трём игрокам в лицо.',
+    'Изобрази сексуальный танец в течение 1.5 минуты.',
+    'Скажи «я тебя хочу» трём игрокам в губы (не целуя).',
+    'Изобрази, как ты целуешь невидимого партнёра, 1 минуту.',
+    'Скажи «я тебя люблю» трём игрокам в губы (не целуя).',
+    'Изобрази, как ты занимаешься сексом с невидимым партнёром, 1.5 минуты.',
+    'Скажи «я тебя хочу» трём игрокам шёпотом в ухо.',
+    'Изобрази оргазм в течение 45 секунд.',
+    'Скажи «я тебя люблю» трём игрокам шёпотом в ухо.',
+    'Изобрази, как ты стонешь в постели, 45 секунд.',
+    'Скажи «я тебя хочу» трём игрокам в лицо шёпотом.'
+  ];
+
+  // ========== STATE ==========
+  const AVATAR_COLORS = [
+    '#7657E8', '#D94F91', '#FF8C69', '#FFCB5C', '#B8E986',
+    '#5B8DEF', '#E85D7A', '#7C5CFF', '#FF9F43', '#26C6A0'
+  ];
+
+  let state = {
+    players: [],
+    currentIndex: 0,
+    round: 1,
+    currentType: null, // 'truth' | 'dare'
+    usedTruth: new Set(),
+    usedDare: new Set(),
+    truthAvailable: [],
+    dareAvailable: [],
+    stats: {} // id -> { skips, dares, truths }
+  };
+
+  // ========== DOM ==========
+  const screens = {
+    home: document.getElementById('screen-home'),
+    players: document.getElementById('screen-players'),
+    mode: document.getElementById('screen-mode'),
+    game: document.getElementById('screen-game'),
+    results: document.getElementById('screen-results')
+  };
+
+  const els = {
+    btnStart: document.getElementById('btn-start'),
+    playerInput: document.getElementById('player-input'),
+    btnAddPlayer: document.getElementById('btn-add-player'),
+    playersList: document.getElementById('players-list'),
+    playersHint: document.getElementById('players-hint'),
+    btnStartRound: document.getElementById('btn-start-round'),
+    modePlayerName: document.getElementById('mode-player-name'),
+    btnModeTruth: document.getElementById('btn-mode-truth'),
+    btnModeDare: document.getElementById('btn-mode-dare'),
+    btnEndGame: document.getElementById('btn-end-game'),
+    roundNumber: document.getElementById('round-number'),
+    gamePlayerName: document.getElementById('game-player-name'),
+    taskCard: document.getElementById('task-card'),
+    taskType: document.getElementById('task-type'),
+    taskText: document.getElementById('task-text'),
+    btnDone: document.getElementById('btn-done'),
+    btnSkip: document.getElementById('btn-skip'),
+    resultsList: document.getElementById('results-list'),
+    confettiContainer: document.getElementById('confetti-container'),
+    btnPlayAgain: document.getElementById('btn-play-again'),
+    btnHome: document.getElementById('btn-home'),
+    modalOverlay: document.getElementById('modal-overlay'),
+    modalTitle: document.getElementById('modal-title'),
+    modalText: document.getElementById('modal-text'),
+    modalConfirm: document.getElementById('modal-confirm'),
+    modalCancel: document.getElementById('modal-cancel')
+  };
+
+  // ========== HELPERS ==========
+  function showScreen(name) {
+    Object.values(screens).forEach(s => s.classList.remove('active'));
+    if (screens[name]) {
+      screens[name].classList.add('active');
+    }
+  }
+
+  function escapeText(str) {
+    const div = document.createElement('div');
+    div.textContent = str;
+    return div.textContent;
+  }
+
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function uid() {
+    return 'p_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  }
+
+  function getCurrentPlayer() {
+    return state.players[state.currentIndex] || null;
+  }
+
+  function savePlayers() {
+    try {
+      localStorage.setItem('tod_players', JSON.stringify(state.players.map(p => p.name)));
+    } catch (e) { /* ignore */ }
+  }
+
+  function loadPlayers() {
+    try {
+      const raw = localStorage.getItem('tod_players');
+      if (!raw) return;
+      const names = JSON.parse(raw);
+      if (!Array.isArray(names)) return;
+      state.players = names
+        .filter(n => typeof n === 'string' && n.trim())
+        .slice(0, 12)
+        .map((name, i) => ({
+          id: uid(),
+          name: name.trim().slice(0, 20),
+          color: AVATAR_COLORS[i % AVATAR_COLORS.length]
+        }));
+    } catch (e) {
+      state.players = [];
+    }
+  }
+
+  // ========== PLAYERS UI ==========
+  function renderPlayers() {
+    els.playersList.innerHTML = '';
+    state.players.forEach((player, index) => {
+      const card = document.createElement('div');
+      card.className = 'player-card';
+      card.dataset.id = player.id;
+
+      const avatar = document.createElement('div');
+      avatar.className = 'player-avatar';
+      avatar.style.background = player.color;
+      avatar.textContent = player.name.charAt(0).toUpperCase();
+
+      const nameEl = document.createElement('div');
+      nameEl.className = 'player-name';
+      nameEl.textContent = player.name;
+
+      const actions = document.createElement('div');
+      actions.className = 'player-actions';
+
+      const btnEdit = document.createElement('button');
+      btnEdit.className = 'btn-icon';
+      btnEdit.setAttribute('aria-label', 'Редактировать');
+      btnEdit.textContent = '✎';
+      btnEdit.addEventListener('click', () => startEditPlayer(player, nameEl, card));
+
+      const btnUp = document.createElement('button');
+      btnUp.className = 'btn-icon';
+      btnUp.setAttribute('aria-label', 'Выше');
+      btnUp.textContent = '↑';
+      btnUp.disabled = index === 0;
+      btnUp.addEventListener('click', () => movePlayer(index, -1));
+
+      const btnDown = document.createElement('button');
+      btnDown.className = 'btn-icon';
+      btnDown.setAttribute('aria-label', 'Ниже');
+      btnDown.textContent = '↓';
+      btnDown.disabled = index === state.players.length - 1;
+      btnDown.addEventListener('click', () => movePlayer(index, 1));
+
+      const btnDel = document.createElement('button');
+      btnDel.className = 'btn-icon danger';
+      btnDel.setAttribute('aria-label', 'Удалить');
+      btnDel.textContent = '×';
+      btnDel.addEventListener('click', () => removePlayer(player.id));
+
+      actions.append(btnEdit, btnUp, btnDown, btnDel);
+      card.append(avatar, nameEl, actions);
+      els.playersList.appendChild(card);
+    });
+
+    const count = state.players.length;
+    els.playersHint.textContent = count < 2
+      ? `Минимум 2 игрока (сейчас ${count})`
+      : `Игроков: ${count}`;
+    els.btnStartRound.disabled = count < 2;
+  }
+
+  function startEditPlayer(player, nameEl, card) {
+    const input = document.createElement('input');
+    input.className = 'player-name-input';
+    input.value = player.name;
+    input.maxLength = 20;
+    nameEl.replaceWith(input);
+    input.focus();
+    input.select();
+
+    const finish = () => {
+      const val = input.value.trim().slice(0, 20);
+      if (val) {
+        player.name = val;
+        savePlayers();
+      }
+      renderPlayers();
+    };
+
+    input.addEventListener('blur', finish);
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        input.blur();
+      }
+      if (e.key === 'Escape') {
+        input.value = player.name;
+        input.blur();
+      }
+    });
+  }
+
+  function addPlayer() {
+    const name = els.playerInput.value.trim().slice(0, 20);
+    if (!name) return;
+    if (state.players.length >= 12) {
+      els.playersHint.textContent = 'Максимум 12 игроков';
+      return;
+    }
+    if (state.players.some(p => p.name.toLowerCase() === name.toLowerCase())) {
+      els.playersHint.textContent = 'Такое имя уже есть';
+      return;
+    }
+    state.players.push({
+      id: uid(),
+      name,
+      color: AVATAR_COLORS[state.players.length % AVATAR_COLORS.length]
+    });
+    els.playerInput.value = '';
+    savePlayers();
+    renderPlayers();
+    els.playerInput.focus();
+  }
+
+  function removePlayer(id) {
+    state.players = state.players.filter(p => p.id !== id);
+    savePlayers();
+    renderPlayers();
+  }
+
+  function movePlayer(index, dir) {
+    const newIndex = index + dir;
+    if (newIndex < 0 || newIndex >= state.players.length) return;
+    const tmp = state.players[index];
+    state.players[index] = state.players[newIndex];
+    state.players[newIndex] = tmp;
+    savePlayers();
+    renderPlayers();
+  }
+
+  // ========== GAME ENGINE ==========
+  function initPools() {
+    state.truthAvailable = shuffle(TRUTH_POOL);
+    state.dareAvailable = shuffle(DARE_POOL);
+    state.usedTruth = new Set();
+    state.usedDare = new Set();
+  }
+
+  function resetStats() {
+    state.stats = {};
+    state.players.forEach(p => {
+      state.stats[p.id] = { skips: 0, dares: 0, truths: 0 };
+    });
+  }
+
+  function startGame() {
+    if (state.players.length < 2) return;
+    state.currentIndex = 0;
+    state.round = 1;
+    initPools();
+    resetStats();
+    showModeScreen();
+  }
+
+  function showModeScreen() {
+    const player = getCurrentPlayer();
+    if (!player) return;
+    els.modePlayerName.textContent = player.name;
+    showScreen('mode');
+  }
+
+  function pickTask(type) {
+    const isTruth = type === 'truth';
+    let pool = isTruth ? state.truthAvailable : state.dareAvailable;
+    const used = isTruth ? state.usedTruth : state.usedDare;
+    const source = isTruth ? TRUTH_POOL : DARE_POOL;
+
+    if (pool.length === 0) {
+      return null; // need reshuffle
+    }
+
+    // Avoid immediate repeat of last used if possible
+    let task = pool.pop();
+    used.add(task);
+    return task;
+  }
+
+  function requestReshuffle(type, onConfirm) {
+    const label = type === 'truth' ? 'правды' : 'действия';
+    els.modalTitle.textContent = 'Карточки закончились';
+    els.modalText.textContent = `Все задания «${label}» использованы. Перемешать и начать заново?`;
+    els.modalOverlay.classList.remove('hidden');
+
+    const cleanup = () => {
+      els.modalOverlay.classList.add('hidden');
+      els.modalConfirm.onclick = null;
+      els.modalCancel.onclick = null;
+    };
+
+    els.modalConfirm.onclick = () => {
+      cleanup();
+      if (type === 'truth') {
+        state.truthAvailable = shuffle(TRUTH_POOL);
+        state.usedTruth = new Set();
+      } else {
+        state.dareAvailable = shuffle(DARE_POOL);
+        state.usedDare = new Set();
+      }
+      onConfirm();
+    };
+
+    els.modalCancel.onclick = () => {
+      cleanup();
+    };
+  }
+
+  function showTask(type) {
+    const player = getCurrentPlayer();
+    if (!player) return;
+
+    state.currentType = type;
+    const task = pickTask(type);
+
+    if (task === null) {
+      requestReshuffle(type, () => showTask(type));
+      return;
+    }
+
+    // Track choice
+    if (type === 'dare') {
+      state.stats[player.id].dares += 1;
+    }
+
+    els.gamePlayerName.textContent = player.name;
+    els.roundNumber.textContent = `Раунд ${state.round}`;
+    els.taskType.textContent = type === 'truth' ? 'ПРАВДА' : 'ДЕЙСТВИЕ';
+    els.taskType.className = 'task-type ' + type;
+    els.taskText.textContent = task;
+
+    // Restart animation
+    els.taskCard.style.animation = 'none';
+    void els.taskCard.offsetWidth;
+    els.taskCard.style.animation = '';
+
+    showScreen('game');
+  }
+
+  function completeTask(skipped) {
+    const player = getCurrentPlayer();
+    if (!player) return;
+
+    if (skipped) {
+      state.stats[player.id].skips += 1;
+    } else if (state.currentType === 'truth') {
+      state.stats[player.id].truths += 1;
+    }
+
+    // Next player
+    state.currentIndex = (state.currentIndex + 1) % state.players.length;
+    if (state.currentIndex === 0) {
+      state.round += 1;
+    }
+
+    showModeScreen();
+  }
+
+  function endGame() {
+    showResults();
+  }
+
+  function showResults() {
+    const players = state.players.slice();
+    const stats = state.stats;
+
+    // Most skips
+    let maxSkips = -1;
+    let skipLeader = null;
+    players.forEach(p => {
+      const s = stats[p.id]?.skips || 0;
+      if (s > maxSkips) {
+        maxSkips = s;
+        skipLeader = p;
+      }
+    });
+
+    // Most dares chosen
+    let maxDares = -1;
+    let dareLeader = null;
+    players.forEach(p => {
+      const s = stats[p.id]?.dares || 0;
+      if (s > maxDares) {
+        maxDares = s;
+        dareLeader = p;
+      }
+    });
+
+    // Most truths completed
+    let maxTruths = -1;
+    let truthLeader = null;
+    players.forEach(p => {
+      const s = stats[p.id]?.truths || 0;
+      if (s > maxTruths) {
+        maxTruths = s;
+        truthLeader = p;
+      }
+    });
+
+    els.resultsList.innerHTML = '';
+
+    const cards = [
+      {
+        label: 'ПОПУСК',
+        className: 'looser',
+        player: skipLeader,
+        stat: maxSkips > 0 ? `Пропусков: ${maxSkips}` : 'Никто не пропускал'
+      },
+      {
+        label: 'САМЫЙ ЕБАНУТЫЙ',
+        className: 'dare-king',
+        player: dareLeader,
+        stat: maxDares > 0 ? `Действий: ${maxDares}` : 'Никто не выбирал действие'
+      },
+      {
+        label: 'ТУПО ПОПИЗДЕТЬ ПРИШЁЛ',
+        className: 'truth-king',
+        player: truthLeader,
+        stat: maxTruths > 0 ? `Правд: ${maxTruths}` : 'Никто не отвечал на правду'
+      }
+    ];
+
+    cards.forEach(c => {
+      const card = document.createElement('div');
+      card.className = 'result-card';
+      const label = document.createElement('div');
+      label.className = 'result-label ' + c.className;
+      label.textContent = c.label;
+      const name = document.createElement('div');
+      name.className = 'result-name';
+      name.textContent = c.player ? c.player.name : '—';
+      const stat = document.createElement('div');
+      stat.className = 'result-stat';
+      stat.textContent = c.stat;
+      card.append(label, name, stat);
+      els.resultsList.appendChild(card);
+    });
+
+    launchConfetti();
+    showScreen('results');
+  }
+
+  function launchConfetti() {
+    const container = els.confettiContainer;
+    container.innerHTML = '';
+    const colors = ['#7657E8', '#D94F91', '#FF8C69', '#FFCB5C', '#B8E986', '#FFFFFF'];
+    const count = 48;
+
+    for (let i = 0; i < count; i++) {
+      const piece = document.createElement('div');
+      piece.className = 'confetti-piece';
+      piece.style.left = Math.random() * 100 + '%';
+      piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+      piece.style.width = (6 + Math.random() * 8) + 'px';
+      piece.style.height = (6 + Math.random() * 8) + 'px';
+      piece.style.animationDuration = (2.5 + Math.random() * 2.5) + 's';
+      piece.style.animationDelay = (Math.random() * 1.5) + 's';
+      piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+      container.appendChild(piece);
+    }
+
+    setTimeout(() => {
+      container.innerHTML = '';
+    }, 6000);
+  }
+
+  function playAgain() {
+    state.currentIndex = 0;
+    state.round = 1;
+    initPools();
+    resetStats();
+    showModeScreen();
+  }
+
+  function goHome() {
+    showScreen('home');
+  }
+
+  // ========== EVENTS ==========
+  function bindEvents() {
+    els.btnStart.addEventListener('click', () => {
+      loadPlayers();
+      renderPlayers();
+      showScreen('players');
+      els.playerInput.focus();
+    });
+
+    els.btnAddPlayer.addEventListener('click', addPlayer);
+    els.playerInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        addPlayer();
+      }
+    });
+
+    els.btnStartRound.addEventListener('click', startGame);
+
+    els.btnModeTruth.addEventListener('click', () => showTask('truth'));
+    els.btnModeDare.addEventListener('click', () => showTask('dare'));
+    els.btnEndGame.addEventListener('click', endGame);
+
+    els.btnDone.addEventListener('click', () => completeTask(false));
+    els.btnSkip.addEventListener('click', () => completeTask(true));
+
+    els.btnPlayAgain.addEventListener('click', playAgain);
+    els.btnHome.addEventListener('click', goHome);
+
+    document.querySelectorAll('.btn-back').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.back;
+        if (target === 'home') showScreen('home');
+        else if (target === 'players') showScreen('players');
+        else if (target === 'mode') showModeScreen();
+      });
+    });
+  }
+
+  // ========== INIT ==========
+  function init() {
+    bindEvents();
+    showScreen('home');
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+
+  </script>
+</body>
+</html>
